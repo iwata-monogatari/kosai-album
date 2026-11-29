@@ -1,5 +1,7 @@
 # 湖西懐かし写真館
 
+本番は GitHub の `main` 更新を Cloudflare Workers Builds が受け取り、対応する `kosai-album` Worker に自動公開します。
+
 公開URL: https://kosaialb.atawi.link/
 
 磐田・袋井懐かし写真館の思想とUIを継承した、湖西市（旧新居町を含む）の地域写真アーカイブです。公開写真の出典・撮影時期・利用条件・加工内容を `data/photos.json` に記録し、各詳細ページへ表示します。AI生成の歴史写真は使用していません。
