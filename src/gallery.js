@@ -549,6 +549,7 @@ export function detail(all,p) {
     <h1>${esc(p.title)}</h1>
     <div class="photo-title-meta"><p class="small-meta">${esc(p.dateLabel)}　／　${esc(p.place)}</p><a class="more" href="#source">出典・利用条件へ</a></div>
     <figure class="single-plate"><a href="${strongest}" aria-label="${esc(p.title)}を原寸で開く">${img(p,true,true)}</a><figcaption><span>${esc(p.credit)}</span><a href="${strongest}">画像を大きく見る</a></figcaption></figure>
+    <p class="photo-line-share"><a data-track-click="share_line" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(origin + href(p) + '?utm_source=line&utm_medium=social&utm_campaign=album_photo')}">この写真をLINEで送る</a></p>
     ${sharePanel(href(p),p.title,'この写真を共有')}
     ${photoNavigation(album,p)}
     <div class="photo-record">
