@@ -56,7 +56,7 @@ function imageMetadata(p) {
 function sharePanel(path,title,label) {
   return `<details class="library-note album-share"><summary>${esc(label)}</summary>
     <p><label>共有用リンク<br><input type="url" readonly value="${esc(origin+path)}" style="width:min(100%, 32rem)"></label></p>
-    <p><button type="button" data-copy disabled>リンクをコピー</button> <button type="button" data-share hidden>LINEなどで共有</button></p>
+    <p><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(origin + path)}" target="_blank" rel="noopener noreferrer">Facebookで共有</a> <button type="button" data-copy disabled>リンクをコピー</button> <button type="button" data-share hidden>LINEなどで共有</button></p>
     <p class="small-meta" role="status"></p>
     <script>
     (() => {
