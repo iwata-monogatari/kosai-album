@@ -1,0 +1,94 @@
+name: Prepare licensed album photographs
+on:
+  push:
+    branches: [photo-import-20261202]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare original photographs and catalogue entries
+        env:
+          CITY: kosai
+          ITEMS: >-
+            [[7,"hamanako-117-20061223","JRC-117-EMU.jpg","弁天島と新居町の間で浜名湖を渡る117系","弁天島駅～新居町駅間","2006年12月23日","東海道本線の117系電車が浜名湖を渡ります。撮影者によると、弁天島駅と新居町駅の間の公道から撮影した一枚です。","まも","PD"]]
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          import hashlib, io, json, os, time, urllib.parse, urllib.request
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          records = json.loads(Path("data/photos.json").read_text(encoding="utf-8"))
+          city = os.environ["CITY"]
+          inner = os.environ["ITEMS"]
+          def download(name):
+              fname = name.replace(" ", "_")
+              digest = hashlib.md5(fname.encode()).hexdigest()
+              url = "https://upload.wikimedia.org/wikipedia/commons/{}/{}/{}".format(digest[0],digest[:2],urllib.parse.quote(fname))
+              request = urllib.request.Request(url, headers={"User-Agent":"Fujigaoka local photo albums/1.0 (https://iwataalb.atawi.link/contact/)"})
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(request, timeout=45) as response:
+                          binary = response.read()
+                      im = ImageOps.exif_transpose(Image.open(io.BytesIO(binary))).convert("RGB")
+                      return im, hashlib.sha256(binary).hexdigest()
+                  except Exception:
+                      if attempt == 3: raise
+                      time.sleep(8*(attempt+1))
+          new=[]
+          for _,slug,filename,title,place,date,caption,author,lic in json.loads(inner):
+              source = "https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(filename.replace(" ","_"),safe="(),")
+              def canonical(u): return urllib.parse.unquote(u or "").replace("_"," ").casefold()
+              if any(x["id"]==slug or canonical(x.get("sourceUrl") or x.get("source"))==canonical(source) for x in records): raise ValueError("Duplicate: "+slug)
+              img,sha = download(filename)
+              width,height=img.size
+              yr=int(date[:4]); era="昭和" if yr<1989 else "平成" if yr<2019 else "令和"
+              cc={"PD":("パブリックドメイン（撮影者による権利放棄）",source),"3":("CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"),"4":("CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"),"PDL":("公共データ利用規約 第1.0版","https://www.cbr.mlit.go.jp/hamamatsu/privacy/")}
+              label,rights=cc[lic]
+              change="構図を保ったまま表示用にWebP化。"
+              if width>480: change+="一覧用の画像は縮小しています。"
+              if lic in ("3","4"): change+="加工後の画像にも同じライセンスを適用しています。"
+              if city=="morimachi":
+                  dest=Path("public/images")
+                  for suffix,maximum in [("",1280),("-small",480)]:
+                      target=img.copy(); target.thumbnail((maximum,10000),Image.Resampling.LANCZOS)
+                      target.save(dest/(slug+suffix+".webp"),"WEBP",quality=87,method=6)
+                  record=dict(id=slug,title=title,date=date,year=yr,dateType="撮影者が原典に記録した撮影日",area=place,category="交通",description=caption,source="Wikimedia Commons「"+filename+"」",sourceUrl=source,credit=author+"／Wikimedia Commons「"+filename+"」。"+change,shortCredit=author,rights=label,rightsUrl=rights,image="/images/"+slug+".webp",thumb="/images/"+slug+"-small.webp",width=min(1280,width),height=round(height*min(1280,width)/width),type="地上写真",era=era,collection="天竜浜名湖鉄道",colorAlbum=True)
+              else:
+                  sizes=[480]+([1280] if width>480 else [])
+                  for nominal in sizes:
+                      target=img.copy(); target.thumbnail((nominal,10000),Image.Resampling.LANCZOS)
+                      target.save(Path("public/archive")/(slug+"-"+str(nominal)+".webp"),"WEBP",quality=87,method=6)
+                  theme={"iwata":"暮らし・施設","fukuroi":"街道・町並み","kakegawa":"駅・鉄道","hamamatsu":"駅・鉄道","kikugawa":"川・風景","omaezaki":"灯台","kosai":"駅・鉄道"}[city]
+                  record=dict(id=slug,title=title,place=place,theme=theme,collection={"iwata":"ヤマハスタジアム","fukuroi":"愛野の風景","kakegawa":"掛川駅の記録","hamamatsu":"駅と鉄道","kikugawa":"菊川の流れ","omaezaki":"御前埼灯台","kosai":"駅と鉄道"}[city],era=era,year=yr,dateLabel=date,dateEvidence="原典の撮影日または撮影者による説明に基づく。",caption=caption,alt=title,source=source,sourceTitle=filename,credit=author+"／Wikimedia Commons「"+filename+"」",license=label,licenseUrl=rights,change=change,evidence=source,width=width,height=height,sizes=sizes,type="空中写真" if city=="kikugawa" else "地上写真",colorPeriod=(1960<=yr<=2009),originalSHA256=sha)
+                  if city=="iwata": record.update(yearMin=yr,yearMax=yr,district="旧磐田市",aliases=["磐田","新貝","ジュビロ磐田","サッカー","ヤマハスタジアム"],addedAt="2026-12-02")
+                  if city=="hamamatsu": record.update(type="ground",color="color")
+                  if city=="kikugawa":
+                      record.update(source="https://www.cbr.mlit.go.jp/hamamatsu/river/gaiyo_kiku/gaiyo_kiku01.html",credit="出典：中部地方整備局浜松河川国道事務所ホームページ「空から見た菊川」",change="上記出典の写真を表示用に縮小・WebP変換して作成。",evidence=source)
+              new.append(record)
+          # Only insert new entries; preserve the existing catalogue's formatting and ordering.
+          p=Path("data/photos.json"); raw=p.read_bytes(); nl="\r\n" if b"\r\n" in raw else "\n"
+          prefix=json.dumps(new,ensure_ascii=False,indent=2)[1:-1].rstrip().replace("\n",nl).encode()
+          assert raw.startswith(b"[") and len(json.loads(raw))==len(records)
+          p.write_bytes(b"["+prefix+b","+raw[1:])
+          assert len(json.loads(p.read_bytes()))==len(records)+len(new)
+          print("Created",len(new),"catalogue entries and WebP variants")
+          PY
+      - name: Check the album and stage the publication commit
+        run: |
+          if [ -f scripts/build.mjs ] && [ "kosai" = iwata ]; then npm run build; else npm test; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git read-tree 63d4bbd387855056e79b5069891c8e0067f4a4f1
+          git add -- data/photos.json public/archive
+          tree=$(git write-tree)
+          result=$(git commit-tree "$tree" -p 63d4bbd387855056e79b5069891c8e0067f4a4f1 -m "出典を明記した地域の写真を追加")
+          git push origin "$result:refs/heads/photo-release-20261202"
