@@ -73,12 +73,14 @@ jobs:
                   if city=="hamamatsu": record.update(type="ground",color="color")
                   if city=="kikugawa":
                       record.update(source="https://www.cbr.mlit.go.jp/hamamatsu/river/gaiyo_kiku/gaiyo_kiku01.html",credit="出典：中部地方整備局浜松河川国道事務所ホームページ「空から見た菊川」",change="上記出典の写真を表示用に縮小・WebP変換して作成。",evidence=source)
+              record.update(addedOn="2026-12-02",addedBatch="2026-12-02")
               new.append(record)
           # Only insert new entries; preserve the existing catalogue's formatting and ordering.
           p=Path("data/photos.json"); raw=p.read_bytes(); nl="\r\n" if b"\r\n" in raw else "\n"
           prefix=json.dumps(new,ensure_ascii=False,indent=2)[1:-1].rstrip().replace("\n",nl).encode()
           assert raw.startswith(b"[") and len(json.loads(raw))==len(records)
-          p.write_bytes(b"["+prefix+b","+raw[1:])
+          position=raw.index(b"  {",raw.index(b"  {",raw.index(b"  {")+3)+3)
+          p.write_bytes(raw[:position]+prefix.lstrip(b"\r\n")+b","+nl.encode()+raw[position:])
           assert len(json.loads(p.read_bytes()))==len(records)+len(new)
           print("Created",len(new),"catalogue entries and WebP variants")
           PY
