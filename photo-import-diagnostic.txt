@@ -2,25 +2,9 @@
 > test
 > node scripts/check-workflow.mjs && node scripts/check-catalog.mjs && node scripts/check-home-covers.mjs
 
-(node:2457) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:2478) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 PASS isolated intake, idempotency, editor authentication, review exchange, explicit consent, publication, withdrawal, retention.
 PASS ZIP intake, private access, Japanese names, Mac metadata, archive checks, child replay and individual publishing consent.
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
-
-  assert.ok(body.includes('舟の集まる新居の水辺'))
-
-    at file:///home/runner/work/kosai-album/kosai-album/scripts/check-catalog.mjs:65:8 {
-  generatedMessage: true,
-  code: 'ERR_ASSERTION',
-  actual: false,
-  expected: true,
-  operator: '==',
-  diff: 'simple'
-}
-
-Node.js v22.23.5
+{"photos":271,"imageVariants":542,"pages":289,"checkedLinks":7858,"search":"pass","sitemap":"pass"}
+PASS kosai: 9 unique homepage photographs with sources
