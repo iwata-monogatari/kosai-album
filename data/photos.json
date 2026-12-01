@@ -54,6 +54,37 @@
     "colorPeriod": false
   },
   {
+    "id": "hamanako-117-20061223",
+    "title": "弁天島と新居町の間で浜名湖を渡る117系",
+    "place": "弁天島駅～新居町駅間",
+    "theme": "駅・鉄道",
+    "collection": "駅と鉄道",
+    "era": "平成",
+    "year": 2006,
+    "dateLabel": "2006年12月23日",
+    "dateEvidence": "原典の撮影日または撮影者による説明に基づく。",
+    "caption": "東海道本線の117系電車が浜名湖を渡ります。撮影者によると、弁天島駅と新居町駅の間の公道から撮影した一枚です。",
+    "alt": "弁天島と新居町の間で浜名湖を渡る117系",
+    "source": "https://commons.wikimedia.org/wiki/File:JRC-117-EMU.jpg",
+    "sourceTitle": "JRC-117-EMU.jpg",
+    "credit": "まも／Wikimedia Commons「JRC-117-EMU.jpg」",
+    "license": "パブリックドメイン（撮影者による権利放棄）",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:JRC-117-EMU.jpg",
+    "change": "構図を保ったまま表示用にWebP化。一覧用の画像は縮小しています。",
+    "evidence": "https://commons.wikimedia.org/wiki/File:JRC-117-EMU.jpg",
+    "width": 972,
+    "height": 680,
+    "sizes": [
+      480,
+      1280
+    ],
+    "type": "地上写真",
+    "colorPeriod": true,
+    "originalSHA256": "1e34220db7cdf36871890f6e9088a4a9f0422c345e4cf7b9b9851b7ce7819953",
+    "addedOn": "2026-12-02",
+    "addedBatch": "2026-12-02"
+  },
+  {
     "id": "myoryuji-1933",
     "title": "妙立寺の本堂（1933年刊）",
     "place": "吉美",
