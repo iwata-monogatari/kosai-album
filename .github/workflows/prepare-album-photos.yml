@@ -22,7 +22,7 @@ jobs:
             [[7,"hamanako-117-20061223","JRC-117-EMU.jpg","弁天島と新居町の間で浜名湖を渡る117系","弁天島駅～新居町駅間","2006年12月23日","東海道本線の117系電車が浜名湖を渡ります。撮影者によると、弁天島駅と新居町駅の間の公道から撮影した一枚です。","まも","PD"]]
         run: |
           python3 -m pip install --quiet Pillow
-          python3 - <<'PY'
+          python3 - 2> >(tee -a /tmp/album-errors >&2) <<'PY'
           import hashlib, io, json, os, time, urllib.parse, urllib.request
           from pathlib import Path
           from PIL import Image, ImageOps
@@ -84,7 +84,8 @@ jobs:
           PY
       - name: Check the album and stage the publication commit
         run: |
-          if [ -f scripts/build.mjs ] && [ "kosai" = iwata ]; then npm run build; else npm test; fi
+          set -o pipefail
+          if [ -f scripts/build.mjs ] && [ "kosai" = iwata ]; then npm run build; else npm test 2>&1 | tee -a /tmp/album-errors; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git read-tree 63d4bbd387855056e79b5069891c8e0067f4a4f1
@@ -92,3 +93,12 @@ jobs:
           tree=$(git write-tree)
           result=$(git commit-tree "$tree" -p 63d4bbd387855056e79b5069891c8e0067f4a4f1 -m "出典を明記した地域の写真を追加")
           git push origin "$result:refs/heads/photo-release-20261202"
+      - name: Record a preparation error for repair
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tail -c 10000 /tmp/album-errors > photo-import-diagnostic.txt
+          git add photo-import-diagnostic.txt
+          git commit -m "Record photo preparation diagnostic"
+          git push origin HEAD:refs/heads/photo-import-20261202
