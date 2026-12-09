@@ -22,10 +22,11 @@ async function serve(req,env){
  if(path.startsWith('/review/'))return review(req,env,path);
  if(!['GET','HEAD'].includes(req.method))return json({error:'この操作は受け付けていません。'},405);
  if(path==='/fb3c9dac5ab4c68ca9054d2b6f75e9fc.txt')return env.ASSETS.fetch(req);
+ if(path==='/llms.txt')return env.ASSETS.fetch(req);
  const media=path.match(/^\/media\/(c-[a-f0-9-]+)\/([a-f0-9-]+)\/(480|1280|2560)$/);
  if(media){const [,id,v,w]=media,r=await stmt(env.DB,"SELECT state,version FROM publications WHERE id=?",id).first();if(r?.state!=='public'||r.version!==v)return absent(r?.state==='withdrawn'?410:404);
  const o=await env.EDITIONS.get(v+'/'+w);return o?new Response(o.body,{headers:{'content-type':'image/webp','cache-control':'no-store'}}):absent()}
- if(path==='/robots.txt')return new Response('User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /review/\nSitemap: '+origin+'/sitemap.xml',{headers:{'content-type':'text/plain'}});
+ if(path==='/robots.txt')return new Response('User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /review/\n\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /review/\n\nSitemap: '+origin+'/sitemap.xml',{headers:{'content-type':'text/plain'}});
  const archive=path.match(/^\/archive\/([\w-]+)-(480|1280|2560)\.webp$/);
  if(archive){
    const [,id,width]=archive;
@@ -50,7 +51,7 @@ async function serve(req,env){
    headers.set('cache-control','no-store');
    return new Response(asset.body,{status:asset.status,headers});
  }
- if(path==='/robots.txt')return new Response('User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /review/\nSitemap: '+origin+'/sitemap.xml',{headers:{'content-type':'text/plain'}});
+ if(path==='/robots.txt')return new Response('User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /review/\n\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /review/\n\nSitemap: '+origin+'/sitemap.xml',{headers:{'content-type':'text/plain'}});
  if(path==='/creator')return Response.redirect(origin+'/creator/',301);
  if(path==='/consult/')return html(consultPage());
  if(path==='/creator/')return html(creatorPage());
