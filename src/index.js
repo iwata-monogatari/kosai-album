@@ -21,6 +21,7 @@ async function serve(req,env){
  if(path.startsWith('/admin/')||path.startsWith('/api/admin/'))return admin(req,env,path);
  if(path.startsWith('/review/'))return review(req,env,path);
  if(!['GET','HEAD'].includes(req.method))return json({error:'この操作は受け付けていません。'},405);
+ if(path==='/fb3c9dac5ab4c68ca9054d2b6f75e9fc.txt')return env.ASSETS.fetch(req);
  const media=path.match(/^\/media\/(c-[a-f0-9-]+)\/([a-f0-9-]+)\/(480|1280|2560)$/);
  if(media){const [,id,v,w]=media,r=await stmt(env.DB,"SELECT state,version FROM publications WHERE id=?",id).first();if(r?.state!=='public'||r.version!==v)return absent(r?.state==='withdrawn'?410:404);
  const o=await env.EDITIONS.get(v+'/'+w);return o?new Response(o.body,{headers:{'content-type':'image/webp','cache-control':'no-store'}}):absent()}
