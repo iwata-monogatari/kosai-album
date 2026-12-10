@@ -157,7 +157,12 @@ const topics = {
       url:'https://www.city.kosai.shizuoka.jp/kosodate_kyoiku/bunka_shogaigakushu/3614.html',
       link:'湖西市公式で会期・入館案内を確認する'
     },
-    lead:'新居関所の瓦屋根と松、渡船場の水辺、舟の前に建つ旅館・宝屋。湖西市の旧新居町に残る写真資料から、東海道の宿場をたどります。',
+    lead:'新居関所と渡船場はどんな関係だったのでしょうか。江戸時代、今切渡船場は関所のそばにあり、東海道を行く人は舟で対岸の舞坂へ渡りました。',
+    context:'現在残る面番所は1854年の地震のあと、1855〜1858年（安政2〜5年）に建て直された建物です。関所が置かれた1600年の建物ではありません。関所の瓦屋根や、舟の前に建つ旅館・宝屋など、後の時代に撮られた写真で宿場と水辺の位置関係をたどれます。',
+    sources:[
+      ['https://www.city.kosai.shizuoka.jp/kosai_saiko/kosaiwotanoshimu/rekishi/tokaido_araisyuku/10351.html','湖西市「新居関所・史料館」：面番所の建て替え'],
+      ['https://www.city.kosai.shizuoka.jp/soshikiichiran/kanko/1_2/bunkazai/15497.html','湖西市「新居関所について」：渡船場と舞坂']
+    ],
     groups:[
       ['新居関所の建物と庭','『静岡県浜名郡誌』と県の史跡資料を見比べると、塀越しの屋根や、庭に面した縁側の様子が分かります。',
         ['ndl-arai-sekisho-1914','shizulib-arai-sekisho-roof-1921','ndl-arai-sekisho-front-1941']],
