@@ -184,6 +184,7 @@ const topics = {
     label:'白須賀宿・潮見坂',
     title:'白須賀宿・潮見坂の昔の写真',
     lead:'大正・昭和初期の写真帖に残る白須賀の道、蚕業取締所の出張所、平成の潮見坂と遠州灘。街道・産業・海辺の景色を、出典の分かる写真でたどります。',
+    context:'白須賀宿は、もとは潮見坂の下（現在の元町）にありました。1707年（宝永4年）の地震と津波の後、翌1708年（宝永5年）に坂の上へ移りました。下の1918年刊・1930年刊の写真帖は移転より後に刊行された資料です。各写真の撮影場所や撮影時期は、刊行年だけでは特定できません。',
     groups:[
       ['大正・昭和初期の写真帖に残る道','1918年刊と1930年刊の東海道写真帖に掲載された「白須賀」です。道の勾配や木立、家並みを写真ごとに見比べられます。',
         ['ndl-shirasuka-1918','shizulib-shirasuka-road-1930']],
@@ -191,6 +192,10 @@ const topics = {
         ['ndl-shirasuka-silk-office-1912','flickr-40517530430','commons-536e43e46ebb']],
       ['遠州灘と白須賀の海岸','潮見坂近くの海岸と、県の資料に収められた白須賀海岸の写真です。県資料の写真は、資料の公開年と撮影年を区別して表示しています。',
         ['shirasuka-coast-2015','shizuoka-mizube-shirasuka','commons-3a5a5ce1ad59']]
+    ],
+    sources:[
+      ['https://www.city.kosai.shizuoka.jp/kosodate_kyoiku/shakaishisetsu/10302.html','湖西市「おんやど白須賀」：宿場移転の記録'],
+      ['https://www.city.kosai.shizuoka.jp/soshikiichiran/kanko/spot/shirasukashuku/1127.html','湖西市「白須賀宿」：見どころと移転年']
     ],
     reading:[
       ['/discover/shirasuka-shuku/','白須賀宿と潮見坂を歩く'],
