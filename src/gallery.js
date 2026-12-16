@@ -41,6 +41,99 @@ function photoDescription(p) {
   const context=[p.place,p.dateLabel].filter(value=>value&&!p.caption?.includes(value)).join('・');
   return [context,p.caption].filter(Boolean).join('。');
 }
+
+// Image metadata mirrors this archive's published source ledger; it does not grant rights.
+// A source/holding institution, uploader, or permission to publish here is not a photographer
+// or a general reuse licence. Public Domain Mark is not a licence.
+function verifiedPhotoRights(photo, detailUrl) {
+  const label = String(photo.license || photo.rights || '').trim();
+  const terms = photo.licenseUrl || photo.rightsUrl || '';
+  const source = photo.sourceUrl || photo.source || '';
+  if (photo.version || photo.originalUrl || photo.rightsNote ||
+      /個別掲載|掲載許諾|転載不可|別途確認|再利用には|提供者の許諾|当写真館への提供|彫刻の作者/.test(label) ||
+      photo.theme === 'まちの彫刻') return {};
+  let license;
+  try {
+    const u = new URL(terms), s = new URL(source);
+    const path = u.pathname.replace(/\/deed\.[a-z-]+\/?$/i, '/').replace(/\/?$/, '/');
+    const cc = label.match(/^CC (BY(?:-SA)?|BY-NC(?:-SA)?|BY-ND) (2\.0|2\.5|3\.0|4\.0)$/);
+    const jp = label.match(/^CC (BY(?:-SA)?) 2\.1 jp$/i);
+    const expected = jp ? '/licenses/' + jp[1].toLowerCase() + '/2.1/jp/' : cc ? '/licenses/' + cc[1].toLowerCase() + '/' + cc[2] + '/' :
+      /^CC0(?: 1\.0)?$/.test(label) ? '/publicdomain/zero/1.0/' : '';
+    if (expected && ['http:', 'https:'].includes(u.protocol) && u.host === 'creativecommons.org' &&
+        !u.username && !u.password && !u.search && !u.hash && path === expected) {
+      license = 'https://creativecommons.org' + expected;
+    } else if (s.protocol === 'https:' && !s.username && !s.password) {
+      // Exact ledger labels, provider source hosts, and provider terms. GSI's
+      // public 400dpi download conditions are distinct from purchased imagery.
+      const gsiLabels = new Set([
+        '国土地理院コンテンツ利用規約','国土地理院コンテンツ利用規約（PDL1.0）',
+        '公共データ利用規約（第1.0版）／国土地理院コンテンツ利用規約',
+        '国土地理院のコンテンツ利用について',
+        '同サービスでダウンロード可能な公開空中写真。出典を明示して利用',
+        '同サービスでダウンロード可能な公開空中写真。出典を明示して利用（申請不要）',
+        '国土地理院コンテンツ利用規約（公開400dpi画像・出典明示）',
+        '国土地理院「地図・空中写真閲覧サービス」無料400dpi空中写真の利用条件（出典明示）'
+      ]);
+      const gsiTerms = new Set([
+        'https://www.gsi.go.jp/GSI/chosaku.htm',
+        'https://web1.gsi.go.jp/kikakuchousei/kikakuchousei40182.html',
+        'https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html',
+        'https://service.gsi.go.jp/map-photos/app/help',
+        'https://service.gsi.go.jp/map-photos/app/help#q5-1'
+      ]);
+      if (['service.gsi.go.jp','maps.gsi.go.jp'].includes(s.hostname) && gsiLabels.has(label) && gsiTerms.has(terms)) {
+        license = terms.replace('https://web1.gsi.go.jp/', 'https://www.gsi.go.jp/');
+      } else if (/^公共データ利用規約（(?:第1\.0版|PDL1\.0)）(?:準拠)?$|^公共データ利用規約 第1\.0版$/.test(label)) {
+        const policies = new Map([
+          ['https://www.cbr.mlit.go.jp/policy.htm','www.cbr.mlit.go.jp'],
+          ['https://www.cbr.mlit.go.jp/hamamatsu/privacy/','www.cbr.mlit.go.jp'],
+          ['https://www.mlit.go.jp/link.html','www.mlit.go.jp'],
+          ['https://www.kaiho.mlit.go.jp/questions/post-1.html','www.kaiho.mlit.go.jp']
+        ]);
+        if (policies.get(terms) === s.hostname &&
+            (!terms.includes('/hamamatsu/') || s.pathname.startsWith('/hamamatsu/'))) license = terms;
+        if (terms === 'https://www.digital.go.jp/resources/open_data/public_data_license_v1.0' &&
+            s.hostname === 'www.cbr.mlit.go.jp' && s.pathname.startsWith('/hamamatsu/') &&
+            photo.evidence === 'https://www.cbr.mlit.go.jp/hamamatsu/privacy/') license = terms;
+      }
+    }
+  } catch { /* Missing or invalid source/terms: never invent a licence. */ }
+
+  // Named, single-person public credits from the catalogue (not institutional
+  // names or uploader/scan credits). Use only the exact documented platform.
+  const commons = new Set(['Alpsdake','Rsa','Sato S','Asturio Cantabrio','Halowand','Pequenas Cousas','Qurren','アラツク','gundam2345','運動会プロテインパワー','Puchi-masashi','Hosousu','Mikkabie','Yones','Suikotei','LERK','WAKA77','Waka77','PekePON','Rikita','Ichitaro','MaedaAkihiko','Mister0124','Yanajin33','Fomalhaut373','Aimaimyi','Saigen Jiro','Bakkai','Asasa198','しんかわな','Nesnad','Dr.yellow','駿遠線','Ribbon','健ちゃん','京都東','東京特許許可局','立花左近','S kota','Dandy1022','mem0','Zairon','Monado','Aboshi','Abekobe2','Kzaral','Sprinkler','Tawashi2006','Indiana jo','Kiyok','Kansai explorer','Filler','Oka21000','Sasasasawnaunda','Kottanda','663highland','ButuCC','Syced','Jfr0595','inunami','しゅんしゅん','Kenchan3229','KK77','Nyao148','Hunini','Razgrad','Lombroso','小池 隆','Nagono','TRJN','Yobito KAYANUMA','純一末永','かいそー','Koji Kishita','コヲダ','Brücke-Osteuropa','V&7','Tnk3a','Toshinori baba','ブルーノ・プラス','Yama0904','Comyu','TAKIHI Masayuki','ESU','Taka1','Jihara19','Op.homata','児玉望光','Akahito Yamabe','IXTA9839','Cassiopeia sweet']);
+  const flickr = new Set(['keyaki','T.Kiya','t-mizo','Hyougushi','ajari','nubobo','Izu navi','bizmac','raneko','iskws','kcomiida','Katumi kubota','Katumi Kubota','Ana Paula Hirama','francisco.castro','felix_wilson','hakamata.h','km058','shikabane taro','hiro','tataquax','bangdoll','zenjiro','kazukojima','klipsch_soundman','lazy fri13th']);
+  let creator;
+  const credit = String(photo.credit || '').trim();
+  if (license && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(source)) {
+    const name = credit.match(/^([^／「]+?)(?:「[^」]+」)?\s*／\s*Wikimedia Commons(?:「[^」]+」)?(?:。.*)?$/)?.[1]?.trim() ||
+      credit.match(/^([^（]+)（Wikimedia Commons）$/)?.[1]?.trim();
+    if (commons.has(name)) creator = { '@type': 'Person', name };
+  } else if (license && /^https:\/\/www\.flickr\.com\/photos\//.test(source)) {
+    const name = credit.match(/^([^／]+?)\s*／\s*Flickr$/)?.[1]?.trim() ||
+      credit.match(/^([^（]+)（Flickr）(?:\s*／.*)?$/)?.[1]?.trim();
+    if (flickr.has(name)) creator = { '@type': 'Person', name };
+  }
+  // Only individually checked Commons originals that declare own work and
+  // copyright ownership. Other author credits do not establish ownership.
+  const holders = new Map([
+    ['https://commons.wikimedia.org/wiki/File:Kodateno_Interchange_(Route_1).jpg','Alpsdake'],
+    ['https://commons.wikimedia.org/wiki/File:JRC-kiya-97-3-103.jpg','Rsa'],
+    ['https://commons.wikimedia.org/wiki/File:20210524_Kakegawa-station-wicket_Tenryu_Hamanako_Rail_Road.jpg','Rsa'],
+    ['https://commons.wikimedia.org/wiki/File:TH2103_Shinjohara_Station.jpg','Alpsdake'],
+    ['https://commons.wikimedia.org/wiki/File:Kikugawa_general_hospital_2022.jpg','運動会プロテインパワー'],
+    ['https://commons.wikimedia.org/wiki/File:Entetsu-2102.jpg','Rsa'],
+    ['https://commons.wikimedia.org/wiki/File:SHIN-TOMEI_Expressway_Enshumorimachi_Parking-Area_For_Ebina_201301.jpg','Rsa']
+  ]);
+  const copyrightNotice = creator && holders.get(source) === creator.name ? creator.name : undefined;
+  return {
+    ...(creator ? {creator} : {}),
+    ...(license ? {license, acquireLicensePage: detailUrl + '#source'} : {}),
+    ...(copyrightNotice ? {copyrightNotice} : {})
+  };
+}
+
 function imageMetadata(p) {
   const data={
     '@context':'https://schema.org',
@@ -49,7 +142,7 @@ function imageMetadata(p) {
     name:p.title,
     description:p.caption,
     creditText:p.credit,
-    license:/^https?:\/\//.test(p.licenseUrl||'')?p.licenseUrl:undefined
+    ...verifiedPhotoRights(p, origin+href(p))
   };
   return '<script type="application/ld+json">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script>';
 }
