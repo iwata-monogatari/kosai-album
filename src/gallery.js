@@ -330,10 +330,12 @@ const topics = {
       ['岡崎共同揚返場：田畑に面した建物と機械','同じ資料に掲載された別の施設です。岡崎では田畑に面した建物と、機械を並べた屋内の写真が対になっています。鷲津の工場写真とは別地点です。',[
         'ndl-okazaki-silk-exterior-1912','ndl-okazaki-silk-interior-1912']]
     ],
-    context:'鷲津の浜名湖れんが館は工場の作業場そのものではなく、繭倉庫だった建物です。常時開館ではないため、見学を考えている方は湖西市の施設案内をご確認ください。',
+    context:'浜名湖れんが館は、1904（明治37）年に建てられた旧宮崎製糸鷲津工場の乾繭（かんけん）倉庫です。生糸の原料になる乾燥した繭を保管していた建物で、特集の古写真に写る工場の作業場とは別です。外壁には、レンガの長い面を並べた段と短い面を並べた段が交互に現れる「イギリス積み」が見られ、窓や出入口はアーチ形です。常時開館ではないため、見学を考えている方は湖西市の施設案内をご確認ください。',
     sources:[
       ['https://www.city.kosai.shizuoka.jp/material/files/group/22/bunkazai_1.pdf','湖西市の文化財資料「製糸業の発展」'],
       ['https://www.city.kosai.shizuoka.jp/material/files/group/22/bunkazai_9.pdf','湖西市の関連文化財群「旧宮崎製糸鷲津工場繭倉庫」'],
+      ['https://www.city.kosai.shizuoka.jp/material/files/group/11/101.pdf#page=29','湖西市の公共施設再配置基本計画：建築年'],
+      ['https://artscouncil-shizuoka.jp/culture-resource-db/detail.php?id=1763','ふじのくに文化資源データベース：乾繭倉庫とイギリス積み'],
       ['https://www.city.kosai.shizuoka.jp/shiseijoho/chosha_shisetsuannai/3283.html','浜名湖れんが館の施設・見学案内（湖西市）'],
       ['https://dl.ndl.go.jp/pid/1054562/1/15','静岡県蚕糸業沿革史：宮崎製糸場（国立国会図書館）'],
       ['https://dl.ndl.go.jp/pid/1054562/1/14','静岡県蚕糸業沿革史：岡崎共同揚返場（国立国会図書館）']
