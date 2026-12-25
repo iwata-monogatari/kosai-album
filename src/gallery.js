@@ -196,6 +196,12 @@ const topics = {
     label:'鷲津の町並み・製糸場',
     title:'鷲津の昔の写真｜鷲津駅・宮崎製糸場・浜名湖の桟橋',
     lead:'大正初期の鷲津停車場、1912年刊の資料に載る宮崎製糸場、湖岸の旅館と昭和初期の桟橋。静岡県湖西市・鷲津の駅、産業、水辺を出典付きの古写真でたどります。',
+    context:'湖西市は1972（昭和47）年1月1日に市制を施行し、1989（平成元）年10月に鷲津駅前土地区画整理事業を始めました。市の2019年の事業案内では施行区域は約11.4ヘクタールです。昭和40年代の駅前を探す方は、広報こさい2022年6月号の表紙で市制施行頃の町並みとロータリーが整備された後の駅前を見比べられます。広報の説明による年代で、古写真の正確な撮影日は特定されていません。広報の写真はここに転載せず、下の市公式資料をご案内します。',
+    sources:[
+      ['https://www.city.kosai.shizuoka.jp/shiseijoho/shinoshokai/3187.html','湖西市のあゆみ：市制施行と鷲津駅前土地区画整理事業の開始'],
+      ['https://www.city.kosai.shizuoka.jp/kurashi_tetsuzuki/toshikeikaku_machizukuri/toshikeikaku/3/3335.html','湖西市：鷲津駅前地区土地区画整理事業'],
+      ['https://www.city.kosai.shizuoka.jp/material/files/group/1/20220515_kouhoukosai.pdf#page=1','広報こさい2022年6月号・表紙（昭和40年代の鷲津駅前と後年の比較写真）']
+    ],
     groups:[
       ['鷲津停車場と駅前の町並み','大正初期と題記のある写真帖では、柵に沿う駅前の道と線路から広がる市街地が分かります。2008年の駅舎とも見比べられます。',
         ['shizulib-washizu-station-taisho','shizulib-washizu-panorama-taisho','washizu-2008']],
