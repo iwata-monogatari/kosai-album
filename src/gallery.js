@@ -391,7 +391,7 @@ export function topicPage(all,path) {
 }
 export function sitemap(all) {
   const pages=['/consult/','/','/creator/','/library/','/photos/',stationPath,'/okuru/','/about/','/usage/','/privacy/','/contact/',...topicPaths];
-  const url=(path,image='')=>'<url><loc>'+esc(origin+path)+'</loc>'+image+'</url>';
+  const url=(path,image='')=>'<url><loc>'+esc(origin+path)+'</loc>'+(path==='/features/arai-shuku/'?'<lastmod>2026-12-26</lastmod>':'')+image+'</url>';
   return '<?xml version="1.0" encoding="UTF-8"?>'
     +'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
     +pages.map(path=>url(path)).join('')
