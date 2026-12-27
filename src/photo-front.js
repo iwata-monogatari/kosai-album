@@ -35,6 +35,7 @@ export function photoFront({city, area, hero, all, items, image, library='/libra
   items.sort((a, b) => (rank.get(a.path) ?? bannerOrder.length) - (rank.get(b.path) ?? bannerOrder.length));
   const collections = [...new Set(all.map(p => p.collection).filter(Boolean))];
   return `<div class="pf-home" data-photo-front="20261127" data-city="${e(city)}">
+    <p>湖西市・旧新居町の昔の写真。新所原・鷲津・新居宿の風景を地名から探せます。</p>
     <section class="pf-hero">
       <a class="pf-hero-link" href="${photoHref(hero)}"><figure>${image(hero, true, true)}</figure><h1>${e(hero.title)}</h1></a>
     </section>
