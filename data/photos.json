@@ -10971,5 +10971,63 @@
     "originalSHA1": "f561ed84a409ebcc3681d51bbc78c6241dee7f7f",
     "addedOn": "2026-12-09",
     "addedBatch": "2026-12-09"
+  },
+  {
+    "id": "color-wm-31577936",
+    "title": "新幹線の車窓から見た浜名湖（2014年）",
+    "place": "浜名湖",
+    "theme": "町の風景",
+    "collection": "湖西の鷲津駅と車窓からの浜名湖",
+    "era": "平成",
+    "year": 2014,
+    "dateLabel": "2014年3月6日",
+    "dateEvidence": "Wikimedia Commonsの原資料に記載された撮影日。",
+    "caption": "青緑の水面の向こうに、白い塔から何本ものケーブルが斜めに延びる橋が見えます。",
+    "alt": "新幹線の車窓から見た浜名湖。青緑の水面の向こうに、白い塔から何本ものケーブルが斜めに延びる橋が見えます。",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Hamanako_from_Shinkansen_train.JPG",
+    "sourceTitle": "Lake Hamanako from Shinkansen train.JPG",
+    "credit": "そらみみ／Wikimedia Commons「Lake Hamanako from Shinkansen train.JPG」",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "change": "構図と色を保って縮小し、WebPに変換。掲載画像にも原資料と同じライセンスを適用。",
+    "evidence": "https://commons.wikimedia.org/wiki/File:Lake_Hamanako_from_Shinkansen_train.JPG",
+    "width": 3233,
+    "height": 2425,
+    "sizes": [
+      480,
+      1280
+    ],
+    "type": "地上写真",
+    "colorPeriod": true,
+    "originalSHA256": "6dc015155c9d5d2e11188e01f49cd0b47c39da815baef0706e32141bf73864c4"
+  },
+  {
+    "id": "color-wm-63998728",
+    "title": "水辺のトラックと浜名大橋（2017年）",
+    "place": "浜名大橋",
+    "theme": "町の風景",
+    "collection": "湖西の鷲津駅と車窓からの浜名湖",
+    "era": "平成",
+    "year": 2017,
+    "dateLabel": "2017年11月11日",
+    "dateEvidence": "Wikimedia Commonsの原資料に記載された撮影日。",
+    "caption": "手前にトラックが止まり、水面の向こうには浜名大橋が長い弧を描いています。",
+    "alt": "水辺のトラックと浜名大橋。手前にトラックが止まり、水面の向こうには浜名大橋が長い弧を描いています。",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%9C%E5%90%8D%E5%A4%A7%E6%A9%8B02.jpg",
+    "sourceTitle": "浜名大橋02.jpg",
+    "credit": "Mikkabie／Wikimedia Commons「浜名大橋02.jpg」",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "change": "構図と色を保って縮小し、WebPに変換。掲載画像にも原資料と同じライセンスを適用。",
+    "evidence": "https://commons.wikimedia.org/wiki/File:%E6%B5%9C%E5%90%8D%E5%A4%A7%E6%A9%8B02.jpg",
+    "width": 4608,
+    "height": 3456,
+    "sizes": [
+      480,
+      1280
+    ],
+    "type": "地上写真",
+    "colorPeriod": true,
+    "originalSHA256": "97c1a742a23d5e7fac790c9c81bcaec423a84f05f6bcc12d45ec440ba3511518"
   }
 ]

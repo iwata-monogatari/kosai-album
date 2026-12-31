@@ -1,3 +1,4 @@
+import {colorWalk} from './color-walk.js';
 import { arrangedListing } from './photo-list.js';
 import {photoAlbum} from './photo-navigation.js';
 import {createFeatureGallery} from './feature-gallery.js';
@@ -12,7 +13,7 @@ const readingList=links=>`<ul>${links.map(([path,label])=>`<li><a href="${lifeha
 export const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const href = p => '/photos/'+encodeURIComponent(p.id)+'/';
 const searchHref = (key,value) => '/photos/?'+new URLSearchParams({[key]:value});
-const desc = '静岡県湖西市と旧新居町の昔の写真。新居関所と渡船場、白須賀宿・潮見坂、新所原・鷲津・新居町の駅舎、昭和・平成の空中写真を、年代や出典とともに見られます。';
+const desc = '静岡県湖西市と旧新居町の昔の写真。新居関所と渡船場、白須賀宿・潮見坂、新所原・鷲津・新居町の駅舎、車窓から見た浜名湖や浜名大橋のカラー写真を、年代や出典とともに見られます。';
 const karteUrl = 'https://fudosan.atawi.link/?utm_source=kosaialb.atawi.link&utm_medium=referral&utm_campaign=jikka_karte';
 export function consultation(position='home') {
  const link=(path,content)=>'https://fudosan.atawi.link'+path+'?utm_source=kosaialb.atawi.link&utm_medium=referral&utm_campaign=jikka_karte&utm_content='+position+'_'+content;
@@ -556,7 +557,7 @@ export function home(all) {
   const hero=all.find(p=>p.id==='shinjohara-1989')||all[0];
   const byId=new Map(all.map(p=>[p.id,p]));
   const items=[{path:stationPath,label:'湖西の駅と鉄道',cover:'shinjohara-1989'},...Object.entries(topics).map(([path,item])=>({path,...item,cover:item.groups?.flatMap(g=>g[2])[0]}))].map(item=>({...item,photo:byId.get(item.cover)}));
-  return layout('湖西懐かし写真館｜湖西市・旧新居町の昔の写真','/',photoFront({city:'kosai',area:'湖西・新居',hero,all,items,image:img,extra:historyReading()+sharePanel('/',site,'この写真館を共有')}),{image:media(hero,(hero.sizes||[480]).includes(1280)?1280:hero.sizes.at(-1))});
+  return layout('湖西市・旧新居町の昔の写真｜鷲津駅と浜名湖｜湖西懐かし写真館','/',photoFront({city:'kosai',area:'湖西・新居',hero,all,items,image:img,extra:historyReading()+sharePanel('/',site,'この写真館を共有')}),{image:media(hero,(hero.sizes||[480]).includes(1280)?1280:hero.sizes.at(-1))});
 }
 function norm(s) {return String(s||'').normalize('NFKC').toLowerCase();}
 function tokens(q) {return norm(q).trim().split(/\s+/).filter(Boolean);}
@@ -662,7 +663,7 @@ export function detail(all,p) {
     ${pathNav(p.collection||'市民寄稿')}
     <h1>${esc(p.title)}</h1>
     <div class="photo-title-meta"><p class="small-meta">${esc(p.dateLabel)}　／　${esc(p.place)}</p><a class="more" href="#source">出典・利用条件へ</a></div>
-    <figure class="single-plate"><a href="${strongest}" aria-label="${esc(p.title)}を原寸で開く">${img(p,true,true)}</a><figcaption><span>${esc(p.credit)}</span><a href="${strongest}">画像を大きく見る</a></figcaption></figure>
+    <figure class="single-plate"><a href="${strongest}" aria-label="${esc(p.title)}を原寸で開く">${img(p,true,true)}</a><figcaption><span>${esc(p.credit)}</span><a href="${strongest}">画像を大きく見る</a></figcaption></figure>${colorWalk(all,p)}
     <p class="photo-line-share"><a data-track-click="share_line" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(origin + href(p) + '?utm_source=line&utm_medium=social&utm_campaign=album_photo')}">この写真をLINEで送る</a></p>
     ${sharePanel(href(p),p.title,'この写真を共有')}
     ${photoNavigation(album,p)}
