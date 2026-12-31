@@ -13,7 +13,7 @@ export function nearby(photo, showCreator) {
   if (!match) return '';
   const [, topic, url, title] = match;
   return `<aside class="nearby-album" style="margin:1.25rem 0;padding:.8rem 1rem;border-left:3px solid #907247;background:#f7f4ed;color:#352f26;line-height:1.75;overflow-wrap:anywhere">
-    <small>${topic}</small><br><a href="${url}" data-track-click="album_neighbor" style="color:#174f56;font-weight:600;text-decoration:underline;text-underline-offset:.2em">${title}を<span style="white-space:nowrap">見る ↗</span></a>
+    <small>${topic}</small><br><a href="${url}" referrerpolicy="origin" data-track-click="album_neighbor" style="color:#174f56;font-weight:600;text-decoration:underline;text-underline-offset:.2em">${title}を<span style="white-space:nowrap">見る ↗</span></a>
     ${showCreator ? '<div style="margin-top:.55rem;font-size:.92em"><a href="/creator/">この写真館を作った大石浩之<span style="white-space:nowrap">について →</span></a></div>' : ''}
   </aside>`;
 }
