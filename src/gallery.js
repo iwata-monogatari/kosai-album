@@ -24,6 +24,17 @@ export function consultation(position='home') {
 const karteNotice=consultation();
 const publicPages = ['/', '/photos/', '/features/kosai-station/', '/library/', '/creator/', '/about/', '/usage/', '/privacy/'];
 export function layout(title,path,body,options={}) {
+  if (!options.private && !options.noIndex && !options.canonical && /^\/features\/[a-z0-9-]+\/$/.test(path)
+      && body.includes('class="crumb"') && !body.includes('BreadcrumbList') && !options.script?.includes('BreadcrumbList')) {
+    const trail = {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        {'@type':'ListItem', position:1, name:site, item:origin+'/'},
+        {'@type':'ListItem', position:2, name:title, item:origin+path}
+      ]
+    };
+    body += '<script type="application/ld+json">'+JSON.stringify(trail).replaceAll('<','\\u003c')+'</script>';
+  }
   const trackPage = !options.private && !path.startsWith('/photos/c-') && (publicPages.includes(path) || /^\/photos\/[\w-]+\/$/.test(path));
   const trackerTag = trackPage ? '<script defer src="/album-tracker.js" data-site="atawi-kosaialb"></script>' : '';
   const imageMeta = options.image?'<meta property="og:image" content="'+origin+esc(options.image)+'"><meta name="twitter:card" content="summary_large_image">'+(options.imageAlt?'<meta property="og:image:alt" content="'+esc(options.imageAlt)+'">':''):'';
