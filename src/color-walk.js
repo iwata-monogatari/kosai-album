@@ -22,8 +22,34 @@ export function colorSelection(photos) {
   return picks.filter(p => available.has(p.id));
 }
 
+function photoGuide(photos) {
+  const available = new Set(photos.map(p => p.id));
+  const entries = [
+    [
+      "ndl-hamanako-kakome-fishing-1930",
+      "昭和5年　浜名湖の天覧囲目網漁"
+    ],
+    [
+      "ndl-washizu-pier-1930",
+      "昭和5年　鷲津の桟橋に集まる人々"
+    ],
+    [
+      "arai-fishing-huts-1935",
+      "昭和10年　新居の海岸に並ぶ漁労小屋"
+    ]
+  ];
+  const links = entries.filter(([id]) => available.has(id)).map(([id, label]) =>
+    '<li><a style="display:block;padding:.55em 0;color:#174f56;text-decoration:underline;text-underline-offset:.2em" href="/photos/' + id + '/">' + label + '</a></li>'
+  );
+  if (links.length !== entries.length) return '';
+  return `<section class="photo-guide" style="margin-top:1em;border-top:1px solid #cec8bb;padding-top:1em">
+    <h4 style="font-size:1.08rem;margin:0">昭和初期の浜名湖、漁と船着き場の写真</h4>
+    <ul style="margin:.35em 0 0;padding-left:1.25em">${links.join('')}</ul>
+  </section>`;
+}
+
 // Share only the public feature URL, never the visitor's query or fragment.
-function featurePair() {
+function featurePair(photos) {
   const url = 'https://kosaialb.atawi.link/features/hamanako-waterfront/';
   const title = '湖西の浜名湖、鷲津の桟橋と新居の漁';
   const tweet = encodeURIComponent(title);
@@ -37,6 +63,7 @@ function featurePair() {
       <a href="https://twitter.com/intent/tweet?text=${tweet}&amp;url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer" style="${button}background:#fff;border:1px solid #777;color:#272727">Xで共有</a>
     </div>
     <a href="https://hamamatsualb.atawi.link/features/hamana-lake/" referrerpolicy="origin" style="display:inline-block;margin-top:.65rem;color:#174f56;text-decoration:underline;text-underline-offset:.2em">関連特集　弁天島駅と浜名湖の湖岸</a>
+    ${photoGuide(photos)}
   </aside>`;
 }
 
@@ -51,7 +78,7 @@ export function colorWalk(photos, current) {
     <h2 style="font-size:1.28rem;line-height:1.5;margin:0 0 8px">${cards.length === picks.length ? 'カラー写真でたどる湖西の鷲津駅と車窓からの浜名湖' : '町のカラー写真'}</h2>
     ${cards.length === picks.length ? '<p>駅前広場、車窓を流れる湖面、岸から見た橋。浜名湖のそばを走る風景を集めました。</p>' : ''}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:16px;margin:14px 0">${cards.join('')}</div>
-    ${current ? '' : featurePair()}
+    ${current ? '' : featurePair(photos)}
     <p><a href="/creator/">写真館の作成者・大石浩之が遠州を記録する理由 →</a></p>
   </section>`;
 }
