@@ -24,13 +24,15 @@ export function consultation(position='home') {
 const karteNotice=consultation();
 const publicPages = ['/', '/photos/', '/features/kosai-station/', '/library/', '/creator/', '/about/', '/usage/', '/privacy/'];
 export function layout(title,path,body,options={}) {
-  if (!options.private && !options.noIndex && !options.canonical && /^\/features\/[a-z0-9-]+\/$/.test(path)
+  if (!options.private && !options.noIndex && (!options.canonical || options.canonical === path) && /^\/(?:features|photos)\/[a-zA-Z0-9_-]+\/$/.test(path) && !path.startsWith('/photos/c-')
       && body.includes('class="crumb"') && !body.includes('BreadcrumbList') && !options.script?.includes('BreadcrumbList')) {
+    const photoPage = path.startsWith('/photos/');
     const trail = {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
         {'@type':'ListItem', position:1, name:site, item:origin+'/'},
-        {'@type':'ListItem', position:2, name:title, item:origin+path}
+        ...(photoPage ? [{'@type':'ListItem', position:2, name:'写真を探す', item:origin+'/photos/'}] : []),
+        {'@type':'ListItem', position:photoPage ? 3 : 2, name:title, item:origin+path}
       ]
     };
     body += '<script type="application/ld+json">'+JSON.stringify(trail).replaceAll('<','\\u003c')+'</script>';
@@ -624,6 +626,13 @@ function albumPagination(params,page,pages) {
 function match(r,fields,params,text) {
   return fields.every(([key])=>!params.get(key)||params.get(key)===r[key])&&tokens(params.get('q')).every(k=>norm(text).includes(k));
 }
+function listingSummary(photos, page) {
+  const names = [...new Set(photos.map(p => p.title?.trim()).filter(name => name && name.length <= 32 && !/空中写真|航空写真|上空から/.test(name)))];
+  const examples = names.slice(0, 3).map(name => '『'+name+'』').join('、');
+  return '湖西市・旧新居町の写真一覧（'+page+'ページ目）。' + (examples ? examples+(photos.length > names.slice(0, 3).length ? 'など、' : '。') : '') +
+    'このページの'+photos.length+'件を、年代や出典とともに確認できます。';
+}
+
 export function listing(all,url) {
   const fields=[['collection','アルバム'],['era','資料の時代'],['theme','テーマ']];
   const params=url.searchParams;
@@ -639,6 +648,7 @@ export function listing(all,url) {
   const filtered=color||['q','collection','era','theme','added','batch'].some(key=>params.get(key));
   const path=!filtered&&page>1?'/photos/?page='+page:'/photos/';
   const pageTitle=filtered?title:'湖西市の昔の写真一覧'+(page>1?'（'+page+'ページ目）':'');
+  const plainList=!filtered;
   return layout(pageTitle,path,`<div class="wrap page-inner album-listing">
     ${pathNav(title)}
     <h1>${title}</h1>
@@ -654,7 +664,7 @@ export function listing(all,url) {
       ${set.length?`<div class="exhibit-grid">${pagePhotos.map(card).join('')}</div>`:'<p class="album-empty">該当する写真はありません。地名を短くするか、絞り込みを解除してください。</p>'}
       ${albumPagination(params,page,pages)}
     </section>
-  </div>`);
+  </div>`,{description:plainList?listingSummary(pagePhotos,page):undefined});
 }
 
 function photoNavigation(album,p) {
